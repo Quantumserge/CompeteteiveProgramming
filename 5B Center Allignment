@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	ios::sync_with_stdio(false);
+	cin.tie(nullptr);
+	vector<string> sett;
+	int n = -1;
+	string s;
+	while(getline(cin, s)){                 // changed
+	    sett.push_back(s);
+	    n = max(n, (int)s.size());          // changed
+	}
+	
+	int rows = sett.size();                 // added
+	bool left = true;                       // added: whose turn for odd gaps
+	for(int i = 0; i < rows + 2; i++){      // changed
+	    if(i==0 || i==rows+1){              // changed
+	        cout<<string(n+2, '*')<<"\n";
+	        continue;
+	    }
+	    int total = n - sett[i-1].size();
+	    int space = total/2;
+	    if(total % 2 == 1){                 // added: alternate the extra space
+	        if(!left) space++;
+	        left = !left;
+	    }
+	    cout<<'*'<<string(space, ' ')<<sett[i-1]
+	        <<string(total-space, ' ')<<'*'<<"\n";
+	}
+}
